@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SM Store - سمادون ستور</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* التصميم العام */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الهيدر أفقي - ثابت لجميع الأجهزة */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* الجزء الأيمن: التلات شرطات + SM Store */
+        .right-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .hamburger:hover {
+            background-color: #f0f0f0;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #2e7d32;
+            border-radius: 2px;
+        }
+
+        .hamburger-menu {
+            display: none;
+            position: absolute;
+            top: 60px;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            width: 220px;
+            z-index: 1001;
+            overflow: hidden;
+        }
+
+        .hamburger-menu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hamburger-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.3s;
+        }
+
+        .hamburger-menu a:hover {
+            background-color: #f8f9fa;
+            color: #2e7d32;
+        }
+
+        .hamburger-menu a i {
+            width: 20px;
+            color: #2e7d32;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .logo span {
+            color: #4caf50;
+        }
+
+        /* الجزء الأيسر: الأيقونات فقط */
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 18px;
+            position: relative;
+            background-color: #f5f5f5;
+            color: #2e7d32;
+        }
+
+        .icon-btn:hover {
+            background-color: #4caf50;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background-color: #ff5722;
+            color: white;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* قسم الترحيب */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #1b5e20;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .start-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.2);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(76, 175, 80, 0.3);
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+        }
+
+        /* قسم الأقسام */
+        .categories-section {
+            padding: 40px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: #1b5e20;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #4caf50, #2e7d32);
+            border-radius: 2px;
+        }
+
+        .view-all-btn {
+            background-color: white;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .view-all-btn:hover {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        /* شبكة الأقسام */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .category-image {
+            height: 180px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.05);
+        }
+
+        .category-info {
+            padding: 20px 15px 0;
+        }
+
+        .category-name {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .category-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .view-category-btn {
+            display: inline-block;
+            background-color: #4caf50;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            font-size: 14px;
+        }
+
+        .view-category-btn:hover {
+            background-color: #2e7d32;
+        }
+
+        /* قسم العروض */
+        .offers-section {
+            padding: 40px 0;
+            background-color: #f8f9fa;
+            margin: 30px 0;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .offer-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #ff9800;
+            position: relative;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #ff5722;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 180px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .offer-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .product-price {
+            color: #2e7d32;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+
+        /* قسم اشتري ببلاش - محسّن */
+        .free-section {
+            padding: 40px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .free-section h2 {
+            font-size: 2rem;
+            color: #ff5722;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .free-section p {
+            color: #666;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        .wheel-container {
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+            background: conic-gradient(
+                #ffeb3b 0deg 45deg,
+                #ff9800 45deg 90deg,
+                #ff5722 90deg 135deg,
+                #e91e63 135deg 180deg,
+                #9c27b0 180deg 225deg,
+                #673ab7 225deg 270deg,
+                #3f51b5 270deg 315deg,
+                #2196f3 315deg 360deg
+            );
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .wheel-item {
+            position: absolute;
+            top: 0;
+            right: 50%;
+            width: 50%;
+            height: 50%;
+            transform-origin: 0% 100%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wheel-text {
+            position: absolute;
+            left: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            transform: rotate(90deg);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: #ff5722;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            z-index: 5;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            color: #ff5722;
+            font-size: 45px;
+            z-index: 10;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+        }
+
+        .spin-btn {
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            color: white;
+            padding: 15px 45px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(255, 87, 34, 0.3);
+            transition: all 0.3s;
+        }
+
+        .spin-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 87, 34, 0.4);
+            background: linear-gradient(135deg, #ff5722, #e64a19);
+        }
+
+        .spin-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .win-message {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .lose-message {
+            background-color: #ff5722;
+            color: white;
+        }
+
+        .attempts-counter {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #666;
+            font-weight: bold;
+        }
+
+        /* الفوتر المبسط */
+        footer {
+            background-color: #1b5e20;
+            color: white;
+            padding: 30px 0 15px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .copyright {
+            padding-top: 15px;
+            color: #bdbdbd;
+            font-size: 0.9rem;
+        }
+
+        /* إشعارات */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* تخصيصات للجوال */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 10px;
+            }
+            
+            .logo {
+                font-size: 24px;
+            }
+            
+            .icon-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .categories-grid,
+            .offers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            
+            .wheel-container {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .spin-btn {
+                padding: 12px 35px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 20px;
+            }
+            
+            .icon-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .categories-grid,
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .wheel-container {
+                width: 240px;
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container header-container">
+            <!-- الجزء الأيمن: التلات شرطات + SM Store -->
+            <div class="right-header">
+                <!-- التلات شرطات -->
+                <div class="hamburger" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <!-- الشعار -->
+                <div class="logo">SM <span>Store</span></div>
+                
+                <!-- القائمة المنبثقة -->
+                <div class="hamburger-menu" id="hamburgerMenu">
+                    <a href="المنتجات.html">
+                        <i class="fas fa-shopping-bag"></i> المنتجات
+                    </a>
+                    <a href="عروض.html">
+                        <i class="fas fa-tags"></i> العروض
+                    </a>
+                    <a href="سلة المشتريات.html">
+                        <i class="fas fa-shopping-cart"></i> سلة المشتريات
+                    </a>
+                    <a href="تواصل مع الدعم.html">
+                        <i class="fas fa-headset"></i> التواصل مع الدعم
+                    </a>
+                </div>
+            </div>
+            
+            <!-- الجزء الأيسر: الأيقونات فقط -->
+            <div class="left-header">
+                <a href="سلة المشتريات.html" class="icon-btn cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="تواصل مع الدعم.html" class="icon-btn">
+                    <i class="fas fa-headset"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الترحيب -->
+    <section class="hero">
+        <div class="container">
+            <h1>مرحباً بكم في SM Store</h1>
+            <p>متجر إلكتروني متكامل لأهالي قرية سمادون</p>
+            <a href="المنتجات.html" class="start-btn">ابدأ التسوق الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم الأقسام -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>أقسام المتجر</h2>
+                <a href="المنتجات.html" class="view-all-btn">جميع الأقسام</a>
+            </div>
+            
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- الأقسام تضاف بالجافاسكريبت -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم العروض -->
+    <section class="offers-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>عروض خاصة</h2>
+                <a href="عروض.html" class="view-all-btn">جميع العروض</a>
+            </div>
+            
+            <div class="offers-grid" id="offersGrid">
+                <!-- العروض تضاف بالجافاسكريبت -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم اشتري ببلاش - محسّن -->
+    <section class="free-section">
+        <div class="container">
+            <h2>اشتري ببلاش</h2>
+            <p>شارك في مسابتنا واحصل على فرصة للفوز بمنتجات مجانية</p>
+            
+            <div class="wheel-container">
+                <div class="wheel-pointer">
+                    <i class="fas fa-caret-down"></i>
+                </div>
+                <div class="wheel" id="wheel">
+                    <!-- العجلة تعمل بالجافاسكريبت -->
+                </div>
+                <div class="wheel-center">
+                    لف
+                </div>
+            </div>
+            
+            <button class="spin-btn" id="spinBtn">لف العجلة</button>
+            <div class="result-message" id="resultMessage"></div>
+            <div class="attempts-counter" id="attemptsCounter">عدد المحاولات: <span id="attemptsCount">0</span></div>
+        </div>
+    </section>
+
+    <!-- الفوتر المبسط -->
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 SM Store</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== القائمة المنبثقة ==========
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+
+        hamburgerBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            hamburgerMenu.classList.toggle('active');
+        });
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', (e) => {
+            if (!hamburgerMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                hamburgerMenu.classList.remove('active');
+            }
+        });
+
+        // ========== بيانات الأقسام ==========
+        const categories = [
+            {
+                id: 1,
+                name: "العطور",
+                description: "أفضل العطور بأسعار مميزة",
+                image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "عطور.html"
+            },
+            {
+                id: 2,
+                name: "الأحذية",
+                description: "أحذية بجودة عالية وأسعار مناسبة",
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "أحذية.html"
+            },
+            {
+                id: 3,
+                name: "الخضروات",
+                description: "خضروات طازجة من المزارع المحلية",
+                image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "خضروات.html"
+            },
+            {
+                id: 4,
+                name: "المعلبات",
+                description: "معلبات متنوعة بجودة عالية",
+                image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "معلبات.html"
+            },
+            {
+                id: 5,
+                name: "الألبان",
+                description: "منتجات ألبان طازجة يومياً",
+                image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "ألبان.html"
+            },
+            {
+                id: 6,
+                name: "الفواكه",
+                description: "فواكه طازجة وموسمية",
+                image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "فواكه.html"
+            },
+            {
+                id: 7,
+                name: "المخبوزات",
+                description: "مخبوزات طازجة من الفرن البلدي",
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "مخبوزات.html"
+            },
+            {
+                id: 8,
+                name: "المشروبات",
+                description: "مشروبات باردة وساخنة",
+                image: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "مشروبات.html"
+            }
+        ];
+
+        // ========== بيانات العروض ==========
+        const offers = [
+            {
+                id: 1,
+                name: "طماطم طازجة",
+                description: "عرض خاص! طماطم حمراء طازجة",
+                price: "9.6",
+                originalPrice: "12",
+                discount: "20%",
+                image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "عروض.html"
+            },
+            {
+                id: 2,
+                name: "بصل أحمر",
+                description: "عرض لمدة محدودة! بصل أحمر",
+                price: "7.5",
+                originalPrice: "10",
+                discount: "25%",
+                image: "https://images.unsplash.com/photo-1508830524289-0adcbe822b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "عروض.html"
+            },
+            {
+                id: 3,
+                name: "بطاطس",
+                description: "عرض خاص! بطاطس طازجة",
+                price: "6.3",
+                originalPrice: "9",
+                discount: "30%",
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "عروض.html"
+            },
+            {
+                id: 4,
+                name: "تفاح أحمر",
+                description: "عرض لمدة أسبوع! تفاح أحمر",
+                price: "21.25",
+                originalPrice: "25",
+                discount: "15%",
+                image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "عروض.html"
+            },
+            {
+                id: 5,
+                name: "موز",
+                description: "عرض خاص! موز طازج",
+                price: "12",
+                originalPrice: "15",
+                discount: "20%",
+                image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "عروض.html"
+            },
+            {
+                id: 6,
+                name: "عطر رجالي",
+                description: "عطر رجالي فاخر بخصم 30%",
+                price: "140",
+                originalPrice: "200",
+                discount: "30%",
+                image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "عروض.html"
+            },
+            {
+                id: 7,
+                name: "حذاء رياضي",
+                description: "حذاء رياضي مريح بخصم 25%",
+                price: "225",
+                originalPrice: "300",
+                discount: "25%",
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "عروض.html"
+            },
+            {
+                id: 8,
+                name: "زيتون معلب",
+                description: "زيتون أخضر بخصم 20%",
+                price: "32",
+                originalPrice: "40",
+                discount: "20%",
+                image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                page: "عروض.html"
+            }
+        ];
+
+        // ========== السلة ==========
+        let cart = [];
+        const cartCount = document.getElementById('cartCount');
+
+        // تحديث عداد السلة
+        function updateCartCount() {
+            cartCount.textContent = cart.length;
+        }
+
+        // إضافة منتج للسلة (لا يضاف إذا كان موجوداً)
+        function addToCart(productId) {
+            // التحقق إذا كان المنتج موجوداً بالفعل في السلة
+            const isAlreadyInCart = cart.some(item => item.id === productId);
+            
+            if (isAlreadyInCart) {
+                showNotification("هذا المنتج موجود بالفعل في سلة المشتريات");
+                return;
+            }
+            
+            // إضافة المنتج للسلة
+            const product = offers.find(p => p.id === productId);
+            if (product) {
+                cart.push(product);
+                updateCartCount();
+                showNotification(`تم إضافة ${product.name} إلى السلة`);
+            }
+        }
+
+        // عرض إشعار
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(notification);
+            
+            // إزالة الإشعار بعد 3 ثواني
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // ========== إنشاء بطاقات الأقسام ==========
+        const categoriesGrid = document.getElementById('categoriesGrid');
+
+        function createCategoryCards() {
+            categoriesGrid.innerHTML = '';
+            
+            categories.forEach(category => {
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <div class="category-image">
+                        <img src="${category.image}" alt="${category.name}" loading="lazy">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">${category.name}</h3>
+                        <p class="category-description">${category.description}</p>
+                        <a href="${category.page}" class="view-category-btn">
+                            <i class="fas fa-arrow-left"></i> الانتقال إلى القسم
+                        </a>
+                    </div>
+                `;
+                categoriesGrid.appendChild(card);
+            });
+        }
+
+        // ========== إنشاء بطاقات العروض ==========
+        const offersGrid = document.getElementById('offersGrid');
+
+        function createOfferCards() {
+            offersGrid.innerHTML = '';
+            
+            offers.forEach(offer => {
+                const card = document.createElement('div');
+                card.className = 'offer-card';
+                card.innerHTML = `
+                    <div class="offer-badge">${offer.discount}</div>
+                    <div class="product-image">
+                        <img src="${offer.image}" alt="${offer.name}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${offer.name}</h3>
+                        <p class="product-description">${offer.description}</p>
+                        <div class="product-price">
+                            ${offer.price} جنيه
+                            <span class="original-price">${offer.originalPrice} جنيه</span>
+                        </div>
+                        <a href="${offer.page}" class="view-category-btn" style="display: block; text-align: center;">
+                            <i class="fas fa-arrow-left"></i> الانتقال للعرض
+                        </a>
+                    </div>
+                `;
+                offersGrid.appendChild(card);
+            });
+        }
+
+        // ========== العجلة المحسّنة مع نظام المحاولات ==========
+        const wheel = document.getElementById('wheel');
+        const spinBtn = document.getElementById('spinBtn');
+        const resultMessage = document.getElementById('resultMessage');
+        const attemptsCount = document.getElementById('attemptsCount');
+        const attemptsCounter = document.getElementById('attemptsCounter');
+        
+        // منتجات العجلة (بعضها فارغ)
+        const wheelPrizes = [
+            { type: "empty", name: "حظ أوفر", image: null },
+            { type: "product", name: "طماطم مجانية", image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { type: "empty", name: "حظ أوفر", image: null },
+            { type: "product", name: "عطر مجاني", image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { type: "empty", name: "حظ أوفر", image: null },
+            { type: "product", name: "خبز مجاني", image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+            { type: "empty", name: "حظ أوفر", image: null },
+            { type: "product", name: "أحذية مجانية", image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+        ];
+        
+        let isSpinning = false;
+        let wheelRotation = 0;
+        let attempts = 0;
+        let winThreshold = Math.floor(Math.random() * 10) + 30; // بين 30 و40 محاولة
+        
+        // إنشاء العجلة مع القيم
+        function createWheel() {
+            wheel.innerHTML = '';
+            
+            for (let i = 0; i < 8; i++) {
+                const prize = wheelPrizes[i];
+                const item = document.createElement('div');
+                item.className = 'wheel-item';
+                item.style.transform = `rotate(${i * 45}deg)`;
+                
+                const text = document.createElement('div');
+                text.className = 'wheel-text';
+                text.textContent = prize.name;
+                
+                item.appendChild(text);
+                wheel.appendChild(item);
+            }
+        }
+        
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+            
+            isSpinning = true;
+            spinBtn.disabled = true;
+            resultMessage.style.display = 'none';
+            
+            // زيادة عدد المحاولات
+            attempts++;
+            attemptsCount.textContent = attempts;
+            
+            // دوران العجلة
+            const additionalSpins = 5 + Math.floor(Math.random() * 3);
+            const targetRotation = wheelRotation + (additionalSpins * 360) + Math.floor(Math.random() * 360);
+            
+            wheel.style.transform = `rotate(${targetRotation}deg)`;
+            
+            // حساب الجائزة بعد انتهاء الدوران
+            setTimeout(() => {
+                const normalizedRotation = targetRotation % 360;
+                const prizeIndex = Math.floor((360 - normalizedRotation) / 45) % 8;
+                const prize = wheelPrizes[prizeIndex];
+                
+                // عرض نتيجة الجائزة
+                if (prize.type === "product" && attempts >= winThreshold) {
+                    // فوز بعد الوصول للحد المطلوب
+                    resultMessage.innerHTML = `
+                        <i class="fas fa-gift"></i> 
+                        <span>مبروك! لقد فزت بـ ${prize.name}! سيتم التواصل معك لتسليم الجائزة.</span>
+                    `;
+                    resultMessage.className = "result-message win-message";
+                    
+                    // إعادة تعيين العداد
+                    attempts = 0;
+                    attemptsCount.textContent = attempts;
+                    winThreshold = Math.floor(Math.random() * 10) + 30; // تحديث العتبة
+                } else {
+                    // لا فوز
+                    resultMessage.innerHTML = `
+                        <i class="fas fa-frown"></i> 
+                        <span>حظ أوفر في المرة القادمة! حاول مرة أخرى.</span>
+                    `;
+                    resultMessage.className = "result-message lose-message";
+                }
+                
+                resultMessage.style.display = "block";
+                
+                // تحديث حالة الدوران
+                wheelRotation = targetRotation;
+                isSpinning = false;
+                spinBtn.disabled = false;
+            }, 4000);
+        });
+
+        // ========== التهيئة ==========
+        function init() {
+            createCategoryCards();
+            createOfferCards();
+            createWheel();
+            updateCartCount();
+            
+            // إظهار العداد بعد تحميل الصفحة
+            setTimeout(() => {
+                attemptsCounter.style.display = "block";
+            }, 1000);
+        }
+
+        // بدء التشغيل
+        init();
+    </script>
+</body>
+</html>
